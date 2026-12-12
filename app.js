@@ -1,4 +1,4 @@
-﻿const WHATSAPP_NUMBER = "18495867076";
+const WHATSAPP_NUMBER = "18495867076";
 const MAIL_ENDPOINT = "https://formspree.io/f/mbgygwgw";
 const COOKIE_CONSENT_KEY = "fiscalcore_cookie_consent_v1";
 
