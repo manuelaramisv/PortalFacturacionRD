@@ -1,0 +1,1013 @@
+﻿:root {
+    /* Escala estricta de Gris Mate */
+    --bg-canvas: #111314;
+    --bg-card: #181B1C;
+    --bg-terminal: #121415;
+    --border-matte: #272B2D;
+    --border-highlight: rgba(255, 255, 255, 0.07);
+    /* Tipografía */
+    --text-primary: #F0F2F3;
+    --text-secondary: #8A9296;
+    --text-muted: #5C6367;
+    /* Verde Esmeralda Corporativo */
+    --emerald-main: #10B981;
+    --emerald-deep: #0D9468;
+    --emerald-glow: rgba(16, 185, 129, 0.14);
+    --emerald-border: rgba(16, 185, 129, 0.45);
+    /* Animación sobria */
+    --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Reset y Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 2rem 1.25rem 3rem 1.25rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.text-emerald {
+    color: var(--emerald-main);
+}
+
+.text-muted-sm {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.small-muted {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Honeypot antispam */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* 2. Fondo Retícula Arquitectónica */
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+}
+
+/* 3. Barra Superior */
+.topbar {
+    position: relative;
+    z-index: 2;
+    max-width: 1160px;
+    margin: 0 auto 2rem auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-matte);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--emerald-border);
+    display: grid;
+    place-items: center;
+}
+
+.brand-core {
+    width: 8px;
+    height: 8px;
+    background: var(--emerald-main);
+    border-radius: 2px;
+}
+
+.brand-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+}
+
+.version-tag {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-matte);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-matte);
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald-main);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: radarPulse 2.4s infinite;
+}
+
+@keyframes radarPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* 4. Bento Grid y Tarjetas */
+.bento-grid {
+    position: relative;
+    z-index: 2;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(195px, auto);
+    gap: 1.25rem;
+}
+
+.bento-card {
+    position: relative;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-matte);
+    box-shadow: inset 0 1px 0 0 var(--border-highlight);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: border-color 0.3s var(--ease-precision), transform 0.35s var(--ease-precision), opacity 0.35s var(--ease-precision);
+}
+
+    .bento-card:hover {
+        border-color: var(--emerald-border);
+    }
+
+.card-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.09), transparent 65%);
+}
+
+.bento-card:hover .card-spotlight {
+    opacity: 1;
+}
+
+.span-2x2 {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.span-2x1 {
+    grid-column: span 2;
+}
+
+.span-4x1 {
+    grid-column: span 4;
+}
+
+/* 5. Badges y Botones */
+.badge-emerald {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--emerald-main);
+    background: var(--emerald-glow);
+    border: 1px solid var(--emerald-border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+}
+
+.label-muted {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+
+.btn-emerald {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--emerald-deep);
+    color: #FFFFFF;
+    border: 1px solid var(--emerald-main);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-precision), box-shadow 0.2s var(--ease-precision);
+}
+
+    .btn-emerald:hover {
+        background-color: var(--emerald-main);
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+
+.btn-outline,
+.btn-ghost {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-matte);
+    border-radius: 8px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+    .btn-outline:hover,
+    .btn-ghost:hover {
+        border-color: var(--emerald-main);
+        background: #1F2325;
+    }
+
+.btn-outline-emerald {
+    width: 100%;
+    background: transparent;
+    color: var(--emerald-main);
+    border: 1px solid var(--emerald-border);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-precision);
+}
+
+    .btn-outline-emerald:hover {
+        background: var(--emerald-glow);
+        border-color: var(--emerald-main);
+    }
+
+/* 6. Hero */
+.hero-card h1 {
+    font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin: 1.15rem 0 0.85rem 0;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    max-width: 92%;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.tech-specs {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-matte);
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* 7. Motor Fiscal / Comprobantes */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.card-title-sm {
+    font-size: 1.05rem;
+    margin-top: 0.2rem;
+}
+
+.ncf-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.ncf-tabs {
+    display: flex;
+    background: var(--bg-terminal);
+    padding: 0.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-matte);
+    gap: 0.25rem;
+}
+
+.ncf-tab {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .ncf-tab.active {
+        background: var(--bg-card);
+        color: var(--emerald-main);
+        box-shadow: inset 0 1px 0 var(--border-highlight);
+    }
+
+.view-toggle-btn {
+    background: var(--bg-terminal);
+    color: var(--emerald-main);
+    border: 1px solid var(--emerald-border);
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+    .view-toggle-btn:hover {
+        background: var(--emerald-glow);
+        border-color: var(--emerald-main);
+    }
+
+.terminal-preview {
+    margin-top: 1.15rem;
+    background: var(--bg-terminal);
+    border: 1px solid var(--border-matte);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: opacity 0.18s ease;
+}
+
+.terminal-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.t-key {
+    color: var(--text-muted);
+}
+
+.t-desc {
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.t-badge {
+    margin-left: auto;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: var(--emerald-glow);
+    color: var(--emerald-main);
+}
+
+.xml-snippet {
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 8. Métricas */
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icon-emerald {
+    color: var(--emerald-main);
+}
+
+.metric-value {
+    font-size: 2.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin: 0.6rem 0;
+}
+
+/* 9. Planes de Licencias */
+.plan-featured {
+    border-color: var(--emerald-border);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, var(--bg-card) 45%);
+}
+
+.plan-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+    .plan-top h2 {
+        font-size: 1.25rem;
+        margin-top: 0.35rem;
+    }
+
+.price-box {
+    text-align: right;
+}
+
+.price {
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.price-sub {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+}
+
+.feature-list {
+    list-style: none;
+    margin: 1.25rem 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+    .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+
+        .feature-list li::before {
+            content: "→";
+            color: var(--emerald-main);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+/* 10. Mantenimiento Opcional Recomendado (Abajo de todo) */
+.maintenance-card {
+    justify-content: center;
+}
+
+.maintenance-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.maintenance-info {
+    max-width: 720px;
+}
+
+.maintenance-badges {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.65rem;
+}
+
+.maintenance-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+}
+
+.maintenance-info .subtitle {
+    max-width: 100%;
+    font-size: 0.9rem;
+}
+
+.maintenance-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    min-width: 220px;
+}
+
+    .maintenance-action .btn-outline-emerald {
+        width: auto;
+        white-space: nowrap;
+    }
+
+/* 11. Calculadora ITBIS 18% */
+.calc-card {
+    justify-content: center;
+}
+
+.calc-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.calc-input-group h3 {
+    font-size: 1.2rem;
+    margin: 0.35rem 0;
+}
+
+.calc-input-group .subtitle {
+    max-width: 100%;
+    font-size: 0.88rem;
+}
+
+.calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    max-width: 280px;
+}
+
+    .calc-field span {
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+        letter-spacing: 0.05em;
+    }
+
+    .calc-field input {
+        background: var(--bg-terminal);
+        border: 1px solid var(--border-matte);
+        border-radius: 8px;
+        padding: 0.7rem 0.85rem;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+    }
+
+        .calc-field input:focus {
+            outline: none;
+            border-color: var(--emerald-main);
+        }
+
+.calc-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+}
+
+.calc-box {
+    background: var(--bg-terminal);
+    border: 1px solid var(--border-matte);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.calc-total {
+    border-color: var(--emerald-border);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-terminal) 100%);
+}
+
+.c-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.c-val {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 12. Modal y Cierre WhatsApp */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 10, 11, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    z-index: 50;
+}
+
+    .modal-backdrop.open {
+        display: grid;
+    }
+
+.modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--emerald-border);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    border-radius: 16px;
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.legal-modal-box {
+    max-width: 560px;
+}
+
+.legal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+    .legal-body p {
+        line-height: 1.55;
+    }
+
+    .legal-body strong {
+        color: var(--text-primary);
+    }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+}
+
+    .close-btn:hover {
+        color: var(--text-primary);
+    }
+
+#orderForm[hidden] {
+    display: none;
+}
+
+#orderForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+    #orderForm label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+    }
+
+    #orderForm input {
+        background: var(--bg-terminal);
+        border: 1px solid var(--border-matte);
+        border-radius: 8px;
+        padding: 0.7rem 0.85rem;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+    }
+
+        #orderForm input:focus {
+            outline: none;
+            border-color: var(--emerald-main);
+        }
+
+.form-error[hidden] {
+    display: none;
+}
+
+.form-error {
+    font-size: 0.76rem;
+    color: #F87171;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+}
+
+.order-summary[hidden] {
+    display: none;
+}
+
+.order-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: var(--bg-terminal);
+    border: 1px solid var(--border-matte);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.8rem;
+}
+
+.mail-status {
+    font-size: 0.74rem;
+    color: var(--emerald-main);
+    background: var(--emerald-glow);
+    border: 1px solid var(--emerald-border);
+    border-radius: 6px;
+    padding: 0.45rem 0.65rem;
+}
+
+    .mail-status.warning {
+        color: #FBBF24;
+        background: rgba(251, 191, 36, 0.1);
+        border-color: rgba(251, 191, 36, 0.35);
+    }
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+}
+
+    .summary-row strong {
+        color: var(--text-primary);
+        text-align: right;
+        word-break: break-word;
+    }
+
+.summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+/* 13. Responsivo */
+@media (max-width: 960px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .span-4x1 {
+        grid-column: span 2;
+    }
+
+    .calc-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .status-pill {
+        display: none;
+    }
+}
+
+@media (max-width: 620px) {
+    body {
+        padding: 1.25rem 0.9rem 5.5rem 0.9rem;
+    }
+
+    .bento-card {
+        padding: 1.25rem;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .span-2x2,
+    .span-2x1,
+    .span-4x1 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .price-box {
+        text-align: left;
+    }
+
+    .maintenance-action,
+    .deposit-action {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+        .maintenance-action .btn-outline-emerald,
+        .deposit-action .btn-emerald {
+            width: 100%;
+        }
+
+    .calc-results {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-field {
+        max-width: 100%;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cookie-banner {
+        flex-direction: column;
+        align-items: stretch;
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 0.9rem;
+    }
+}
+
+/* 14. Anticipo 30% */
+.deposit-card {
+    justify-content: center;
+}
+
+.deposit-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.deposit-info {
+    max-width: 740px;
+}
+
+    .deposit-info h3 {
+        font-size: 1.2rem;
+        margin: 0.55rem 0 0.35rem 0;
+    }
+
+    .deposit-info .subtitle {
+        max-width: 100%;
+        font-size: 0.9rem;
+    }
+
+        .deposit-info .subtitle strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+.deposit-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    min-width: 220px;
+}
+
+/* 15. Pie de Página y Cookies */
+.site-footer {
+    position: relative;
+    z-index: 2;
+    max-width: 1160px;
+    margin: 2rem auto 0 auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-matte);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+.footer-copy,
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.footer-link-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+    .footer-link-btn:hover {
+        color: var(--emerald-main);
+    }
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+.cookie-banner {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    max-width: 460px;
+    background: var(--bg-card);
+    border: 1px solid var(--emerald-border);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.cookie-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}

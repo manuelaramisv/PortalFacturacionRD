@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FISCAL.CORE RD — Infraestructura de Facturación Electrónica</title>
+    <meta name="description" content="Sistemas de facturación POS y ERP para República Dominicana con soporte NCF, e-CF, firma XML y control de inventario." />
+
+    <!-- Favicon SVG inline (gris mate + verde esmeralda) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181B1C' stroke='%2310B981' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%2310B981'/%3E%3C/svg%3E" />
+
+    <!-- Tipografías de precisión corporativa y código -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Datos Estructurados JSON-LD -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "FISCAL.CORE RD",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Windows / Cloud",
+          "inLanguage": "es-DO",
+          "areaServed": {
+            "@type": "Country",
+            "name": "República Dominicana"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Licencia Punto de Venta (POS)",
+              "price": "14500",
+              "priceCurrency": "DOP"
+            },
+            {
+              "@type": "Offer",
+              "name": "Licencia Empresarial ERP",
+              "price": "28000",
+              "priceCurrency": "DOP"
+            }
+          ]
+        }
+    </script>
+
+    <!-- Google Analytics 4 (Reemplaza G-XXXXXXXXXX por tu ID real) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+                window["dataLayer"] = window["dataLayer"] || [];
+                function gtag() {
+                    window["dataLayer"].push(arguments);
+                }
+                gtag("js", new Date());
+                gtag("config", "G-XXXXXXXXXX", { anonymize_ip: true });
+    </script>
+</head>
+<body>
+    <!-- Retícula arquitectónica de fondo -->
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- Barra Superior -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">
+                <span class="brand-core"></span>
+            </div>
+            <span class="brand-name">FISCAL<span class="text-emerald">.CORE</span></span>
+            <span class="version-tag font-mono">v4.2 DGII</span>
+        </div>
+
+        <nav class="nav-actions" aria-label="Navegación principal">
+            <div class="status-pill font-mono">
+                <span class="pulse-dot"></span>
+                <span>API e-CF: OPERATIVA</span>
+            </div>
+            <a href="#planes" class="btn-outline">Licencias</a>
+        </nav>
+    </header>
+
+    <!-- Bento Grid Principal -->
+    <main class="bento-grid" id="bentoGrid">
+        <!-- Celda 1: Hero Principal (2x2) -->
+        <section class="bento-card span-2x2 hero-card">
+            <div class="card-spotlight"></div>
+
+            <div class="hero-top">
+                <span class="badge-emerald font-mono">HOMOLOGACIÓN DGII • NORMA 06-2018 / e-CF</span>
+                <h1>Infraestructura de facturación para empresas de alto rendimiento.</h1>
+                <p class="subtitle">
+                    Emisión instantánea de comprobantes fiscales electrónicos, firma digital XML automática y control total de inventario para el mercado dominicano.
+                </p>
+            </div>
+
+            <div class="hero-bottom">
+                <div class="hero-actions">
+                    <a href="#planes" class="btn-emerald">
+                        <span>Desplegar Sistema</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <button type="button" class="btn-ghost" id="btnDemo">Solicitar Demo</button>
+                </div>
+
+                <div class="tech-specs font-mono">
+                    <span>SQL Server / Cloud</span>
+                    <span>•</span>
+                    <span>Firma X.509</span>
+                    <span>•</span>
+                    <span>606 / 607 Auto</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celda 2: Motor Fiscal Interactivo (2x1) -->
+        <section class="bento-card span-2x1 ncf-card">
+            <div class="card-spotlight"></div>
+
+            <div class="card-header">
+                <div>
+                    <span class="label-muted font-mono">MOTOR DE COMPROBANTES</span>
+                    <h3 class="card-title-sm">Validación RNC &amp; Secuencia NCF</h3>
+                </div>
+
+                <div class="ncf-controls">
+                    <div class="ncf-tabs font-mono" role="tablist">
+                        <button type="button" class="ncf-tab active" data-ncf="B01">B01</button>
+                        <button type="button" class="ncf-tab" data-ncf="B02">B02</button>
+                        <button type="button" class="ncf-tab" data-ncf="B14">B14</button>
+                        <button type="button" class="ncf-tab" data-ncf="B15">B15</button>
+                    </div>
+                    <button type="button" class="view-toggle-btn font-mono" id="toggleNcfView">
+                        Ver XML / e-NCF
+                    </button>
+                </div>
+            </div>
+
+            <div class="terminal-preview font-mono" id="ncfPreview">
+                <div class="terminal-row">
+                    <span class="t-key">TIPO:</span>
+                    <span class="t-val text-emerald">B01 — Crédito Fiscal</span>
+                    <span class="t-badge">ITBIS 18%</span>
+                </div>
+                <div class="terminal-row">
+                    <span class="t-key">PAYLOAD:</span>
+                    <span class="t-desc">Validación automática de RNC activo en padrón DGII y desglose impositivo.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celda 3: Latencia de Firma (1x1) -->
+        <section class="bento-card metric-card">
+            <div class="card-spotlight"></div>
+
+            <div class="metric-header">
+                <span class="label-muted font-mono">FIRMA &amp; ACUSE XML</span>
+                <svg class="icon-emerald" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+            </div>
+            <div class="metric-value font-mono" data-target="0.85" data-prefix="< " data-suffix="s">&lt; 0.85s</div>
+            <p class="small-muted">Respuesta promedio en transmisión directa a servidores DGII.</p>
+        </section>
+
+        <!-- Celda 4: Contingencia Offline (1x1) -->
+        <section class="bento-card metric-card">
+            <div class="card-spotlight"></div>
+
+            <div class="metric-header">
+                <span class="label-muted font-mono">MODO CONTINGENCIA</span>
+                <svg class="icon-emerald" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+            </div>
+            <div class="metric-value font-mono" data-target="100" data-suffix="%">100%</div>
+            <p class="small-muted">Opera sin internet con cola encriptada y sincronización automática.</p>
+        </section>
+
+        <!-- Celda 5: Plan POS Comercial (2x1) -->
+        <article class="bento-card span-2x1 plan-card" id="planes">
+            <div class="card-spotlight"></div>
+
+            <div class="plan-top">
+                <div>
+                    <span class="label-muted font-mono">EDICIÓN RETAIL &amp; COMERCIO</span>
+                    <h2>Licencia Punto de Venta (POS)</h2>
+                </div>
+                <div class="price-box">
+                    <div class="price font-mono">RD$ 14,500</div>
+                    <span class="price-sub font-mono">PAGO ÚNICO • SIN RENTA</span>
+                </div>
+            </div>
+
+            <ul class="feature-list">
+                <li>Facturación rápida con lector de códigos de barras e impresora térmica 80mm</li>
+                <li>Emisión de NCF tradicionales y comprobantes electrónicos (e-CF)</li>
+                <li>Control de inventario, alertas de stock mínimo y cuadre de caja blindado</li>
+            </ul>
+
+            <button type="button" class="btn-outline-emerald select-plan" data-plan="Licencia POS (RD$ 14,500)">
+                Adquirir Licencia POS
+            </button>
+        </article>
+
+        <!-- Celda 6: Plan Corporativo ERP (2x1) -->
+        <article class="bento-card span-2x1 plan-card plan-featured">
+            <div class="card-spotlight"></div>
+
+            <div class="plan-top">
+                <div>
+                    <span class="badge-emerald font-mono">ARQUITECTURA MULTI-SUCURSAL</span>
+                    <h2>Licencia Empresarial ERP</h2>
+                </div>
+                <div class="price-box">
+                    <div class="price font-mono text-emerald">RD$ 28,000</div>
+                    <span class="price-sub font-mono">PAGO ÚNICO • INSTALACIÓN INCLUIDA</span>
+                </div>
+            </div>
+
+            <ul class="feature-list">
+                <li>Gestión centralizada de múltiples sucursales, almacenes y roles de usuario</li>
+                <li>Cuentas por cobrar, cotizaciones, notas de crédito (B04) y retenciones</li>
+                <li>Generación automática de formatos 606, 607 y 608 listos para oficina virtual</li>
+            </ul>
+
+            <button type="button" class="btn-emerald full-width select-plan" data-plan="Licencia Empresarial ERP (RD$ 28,000)">
+                Adquirir Licencia Empresarial
+            </button>
+        </article>
+
+        <!-- Celda 7: Mantenimiento Opcional y Recomendable (4x1 abajo de todo) -->
+        <section class="bento-card span-4x1 maintenance-card" id="mantenimiento">
+            <div class="card-spotlight"></div>
+
+            <div class="maintenance-layout">
+                <div class="maintenance-info">
+                    <div class="maintenance-badges">
+                        <span class="badge-emerald font-mono">OPCIONAL • RECOMENDADO</span>
+                        <span class="font-mono text-muted-sm">NO OBLIGATORIO</span>
+                    </div>
+                    <h3>Plan de Mantenimiento y Soporte Continuo</h3>
+                    <p class="subtitle">
+                        Tu licencia opera sin depender de este plan, pero te recomendamos activarlo si buscas actualizaciones fiscales ante cambios de la DGII, respaldos asistidos y soporte prioritario.
+                    </p>
+                </div>
+
+                <div class="maintenance-action">
+                    <div class="price-box">
+                        <div class="price font-mono">RD$ 2,500</div>
+                        <span class="price-sub font-mono">OPCIONAL / MES</span>
+                    </div>
+                    <button type="button"
+                            class="btn-outline-emerald select-plan"
+                            data-plan="Plan de Mantenimiento Opcional (RD$ 2,500 / mes)">
+                        Consultar Mantenimiento
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celda 8: Calculadora Rápida de ITBIS 18% (4x1) -->
+        <section class="bento-card span-4x1 calc-card" id="calculadora-itbis">
+            <div class="card-spotlight"></div>
+
+            <div class="calc-layout">
+                <div class="calc-input-group">
+                    <span class="label-muted font-mono">SIMULADOR FISCAL • REPÚBLICA DOMINICANA</span>
+                    <h3>Calculadora Rápida de ITBIS (18%)</h3>
+                    <p class="subtitle">
+                        Calcula al instante el desglose impositivo de una factura o cotización en pesos dominicanos.
+                    </p>
+
+                    <label class="calc-field">
+                        <span class="font-mono">SUBTOTAL (RD$)</span>
+                        <input type="number"
+                               id="subtotalInput"
+                               class="font-mono"
+                               min="0"
+                               step="0.01"
+                               value="10000"
+                               placeholder="0.00" />
+                    </label>
+                </div>
+
+                <div class="calc-results font-mono">
+                    <div class="calc-box">
+                        <span class="c-label">SUBTOTAL</span>
+                        <strong class="c-val" id="resSubtotal">RD$ 10,000.00</strong>
+                    </div>
+                    <div class="calc-box">
+                        <span class="c-label">ITBIS (18%)</span>
+                        <strong class="c-val text-emerald" id="resItbis">RD$ 1,800.00</strong>
+                    </div>
+                    <div class="calc-box calc-total">
+                        <span class="c-label">TOTAL FACTURA</span>
+                        <strong class="c-val" id="resTotal">RD$ 11,800.00</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celda 9: Condición de Inicio — Anticipo 30% (4x1) -->
+        <section class="bento-card span-4x1 deposit-card" id="anticipo-proyecto">
+            <div class="card-spotlight"></div>
+
+            <div class="deposit-layout">
+                <div class="deposit-info">
+                    <span class="badge-emerald font-mono">CONDICIÓN DE INICIO • ANTICIPO 30%</span>
+                    <h3>Para empezar con tu sistema de facturación se solicita un 30% por adelantado</h3>
+                    <p class="subtitle">
+                        Con el 30% inicial agendamos la instalación, configuramos el entorno y arrancamos el proyecto (equivale a <strong>RD$ 4,350</strong> en POS o <strong>RD$ 8,400</strong> en ERP; el mantenimiento mensual es opcional). Por seguridad, los datos bancarios privados no se exponen en la web y se coordinan por WhatsApp tras validar tu solicitud, o vía PayPal.
+                    </p>
+                </div>
+
+                <div class="deposit-action">
+                    <div class="price-box">
+                        <div class="price font-mono text-emerald">30%</div>
+                        <span class="price-sub font-mono">ADELANTO INICIAL</span>
+                    </div>
+                    <button type="button"
+                            class="btn-emerald select-plan"
+                            data-plan="Inicio de Proyecto — Anticipo del 30%">
+                        Coordinar Anticipo (30%)
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página con Aviso Legal, Privacidad y Cookies -->
+    <footer class="site-footer font-mono">
+        <div class="footer-copy">
+            <span>FISCAL.CORE RD • Solución comercial privada</span>
+            <span>•</span>
+            <span>WhatsApp: +1 849-586-7076</span>
+        </div>
+        <div class="footer-links">
+            <button type="button" class="footer-link-btn" data-legal="aviso">Aviso Legal (RD)</button>
+            <button type="button" class="footer-link-btn" data-legal="privacidad">Política de Privacidad</button>
+            <button type="button" class="footer-link-btn" data-legal="cookies">Aviso de Cookies</button>
+        </div>
+    </footer>
+
+    <!-- Banner de Cookies -->
+    <aside class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies" hidden>
+        <p class="small-muted">
+            Usamos almacenamiento técnico y analítica básica para mejorar la experiencia y medir visitas.
+        </p>
+        <div class="cookie-actions">
+            <button type="button" class="btn-outline" id="cookieManageBtn">Ver Aviso</button>
+            <button type="button" class="btn-emerald" id="cookieAcceptBtn">Aceptar</button>
+        </div>
+    </aside>
+
+    <!-- Modal Corporativo -->
+    <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="label-muted font-mono">CONFIGURACIÓN DE DESPLIEGUE</span>
+                    <h3 id="modalTitle">Solicitar Licencia</h3>
+                </div>
+                <button type="button" class="close-btn" id="closeModal" aria-label="Cerrar">&times;</button>
+            </div>
+
+            <form id="orderForm" action="https://formspree.io/f/mbgygwgw" method="POST" novalidate>
+                <input type="hidden" id="selectedPlanInput" name="plan" />
+
+                <!-- Honeypot antispam oculto -->
+                <div class="hp-field" aria-hidden="true">
+                    <label for="websiteHp">No llenar este campo</label>
+                    <input type="text" id="websiteHp" name="_gotcha" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <label>
+                    Razón Social o Nombre Comercial
+                    <input type="text" id="clientName" name="empresa" required placeholder="Ej. Grupo Comercial del Caribe SRL" />
+                </label>
+                <label>
+                    RNC (Opcional — 9 o 11 dígitos)
+                    <input type="text" id="clientRnc" name="rnc" class="font-mono" placeholder="1-30-00000-0" />
+                </label>
+                <label>
+                    Teléfono / WhatsApp Directo
+                    <input type="tel" id="clientPhone" name="telefono" class="font-mono" required placeholder="809-000-0000" />
+                </label>
+                <p class="form-error font-mono" id="formError" role="alert" hidden></p>
+                <button type="submit" class="btn-emerald full-width">Confirmar Solicitud</button>
+            </form>
+
+            <div class="order-summary font-mono" id="orderSummary" hidden>
+                <div class="mail-status" id="mailStatus">Aviso enviado al correo.</div>
+                <div class="summary-row">
+                    <span>PLAN:</span>
+                    <strong id="sumPlan" class="text-emerald"></strong>
+                </div>
+                <div class="summary-row">
+                    <span>EMPRESA:</span>
+                    <strong id="sumEmpresa"></strong>
+                </div>
+                <div class="summary-row">
+                    <span>RNC:</span>
+                    <strong id="sumRnc"></strong>
+                </div>
+                <div class="summary-row">
+                    <span>TELÉFONO:</span>
+                    <strong id="sumTelefono"></strong>
+                </div>
+
+                <div class="summary-actions">
+                    <a id="whatsappLink" href="https://wa.me/18495867076" target="_blank" rel="noopener noreferrer" class="btn-emerald full-width">
+                        Enviar por WhatsApp (+1 849-586-7076)
+                    </a>
+                    <button type="button" class="btn-ghost full-width" id="newOrderBtn">
+                        Editar Datos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Legal / Privacidad / Cookies -->
+    <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+        <div class="modal-box legal-modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="label-muted font-mono">MARCO INFORMATIVO • REPÚBLICA DOMINICANA</span>
+                    <h3 id="legalModalTitle">Aviso Legal</h3>
+                </div>
+                <button type="button" class="close-btn" id="closeLegalModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="legal-body" id="legalModalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
