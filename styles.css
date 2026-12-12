@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     /* Escala estricta de Gris Mate */
     --bg-canvas: #111314;
     --bg-card: #181B1C;
@@ -29,6 +29,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -1008,6 +1009,7 @@ body {
 
 .cookie-actions {
     display: flex;
+    align-items: center;
     gap: 0.5rem;
     flex-shrink: 0;
 }
